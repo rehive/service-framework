@@ -187,7 +187,7 @@ class AdminAuthentication(RehiveGroupAuthentication):
     Only admin level users can access endpoints under this level.
     """
 
-    groups = ["admin", "service",]
+    groups = ["admin", "service", "operator"]
 
 
 class UserAuthentication(RehiveGroupAuthentication):
