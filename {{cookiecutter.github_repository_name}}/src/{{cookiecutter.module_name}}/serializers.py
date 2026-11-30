@@ -28,7 +28,7 @@ class ActivateSerializer(serializers.Serializer):
         try:
             user = rehive.auth.get()
             groups = [g['name'] for g in user['groups']]
-            if len(set(["admin", "service"]).intersection(groups)) <= 0:
+            if len(set(["admin", "service", "operator"]).intersection(groups)) <= 0:
                 raise serializers.ValidationError(
                     {"token": ["Invalid admin user."]})
         except APIException:
@@ -113,7 +113,7 @@ class DeactivateSerializer(serializers.Serializer):
         try:
             user = rehive.auth.get()
             groups = [g['name'] for g in user['groups']]
-            if len(set(["admin", "service"]).intersection(groups)) <= 0:
+            if len(set(["admin", "service", "operator"]).intersection(groups)) <= 0:
                 raise serializers.ValidationError(
                     {"token": ["Invalid admin user."]})
         except APIException:
