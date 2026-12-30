@@ -54,6 +54,7 @@ def before_send(event, hint):
 if os.environ.get('SENTRY_DSN_KEY'):
     import sentry_sdk
     from sentry_sdk.integrations.django import DjangoIntegration
+    from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 
     # Sentry SDK
     sentry_sdk.init(
@@ -61,4 +62,12 @@ if os.environ.get('SENTRY_DSN_KEY'):
         integrations=[DjangoIntegration()],
         environment=os.environ.get('SENTRY_ENV'),
         before_send=before_send,
+        # The default only checks top-level names, so nested credentials (e.g.
+        # the broker password in kombu's connection options) would be sent.
+        event_scrubber=EventScrubber(
+            # The name psycopg gives to a string that holds the password, where
+            # there is no key to match on.
+            denylist=[*DEFAULT_DENYLIST, 'conninfo'],
+            recursive=True,
+        ),
     )
