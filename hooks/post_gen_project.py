@@ -44,4 +44,5 @@ if not USE_CELERY:
         "src/config/celery.py",
         "src/config/plugins/tasks.py",
         "src/{{ cookiecutter.module_name }}/tasks.py",
+        "src/{{ cookiecutter.module_name }}/tests/test_sentry.py",
     ])
